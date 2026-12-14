@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script id="i18n-boot">(function(){try{var p=JSON.parse(localStorage.getItem("nsKTV:pref")||"{}");if(p&&p.lang==="en")document.documentElement.lang="en";}catch(e){}Object.defineProperty(window,"__EN",{configurable:true,get:function(){return document.documentElement.lang==="en";}});})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo cáo năng suất & tồn triển khai bảo trì</title>
@@ -1548,7 +1549,7 @@ const DEFAULT_ROSTER = {"leaders": [{"code": "THANGCV", "ten": "Cao Văn Thắng
 (function(){
 const $ = s => document.querySelector(s);
 const store = { get(k,d){ try{ const v=localStorage.getItem('nsKTV:'+k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem('nsKTV:'+k, JSON.stringify(v)); }catch(e){} } };
-const fmt = (n,d=0) => n==null||isNaN(n) ? '—' : Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt = (n,d=0) => n==null||isNaN(n) ? '—' : Number(n).toLocaleString(window.__EN?'en-US':'vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct = n => n==null ? '—' : Math.round(n*100)+'%';
 const pad = n => String(n).padStart(2,'0');
 const hhmm = d => d ? pad(d.getHours())+':'+pad(d.getMinutes()) : '—';
@@ -1567,7 +1568,7 @@ const I18N={
    r1:'Năng suất & tồn',r2:'BC Tồn TKBT',r3:'BC CSAT DV lần 2',r4:'BC PS 7 NGÀY',r4b:'BC CL lặp',r4c:'Điều hành đội',r5:'BC Đánh giá Hi FPT',r5b:'Tồn nợ vật tư',r6:'Danh sách nhân sự',gKpi:'KPI',gCtl:'Kiểm soát',k1:'Nạp dữ liệu',k2:'Tổng quan',k3:'BC KPI',k4:'Xu hướng',k5:'Phiếu cần xử lý',k6:'Sức khoẻ',k7:'Bán hàng & NSLĐ',k8:'Quy tắc & cấu hình',k9:'Phân tích sâu',gTool:'Công cụ & hỗ trợ',x1:'Chatbot FTC',x2:'Chatbot Chang',x3:'Tài Liệu Kỹ Thuật',x3b:'Tài Liệu Modem',x3c:'Kho Thủ Tục, Chính Sách',x4:'Đầu Mối Hỗ Trợ',x5:'Đầu Mối, Phòng Ban KV Hà Nội',gAdm:'Quản trị',a1:'Quản trị',a2:'Đề xuất của tôi',sBg:'Màu nền',sBgNote:'Chỉ áp dụng ở giao diện sáng.',
    sLang:'Ngôn ngữ',sTheme:'Giao diện',sAccent:'Màu nhấn',sFont:'Phông chữ',sSize:'Cỡ chữ',sDens:'Độ cao dòng bảng',sSb:'Thanh bên',
    tLight:'Sáng',tDark:'Tối',tSys:'Theo máy',dC:'Gọn',dM:'Vừa',dL:'Rộng',sbFull:'Mở rộng',sbMini:'Thu gọn',fSys:'Hệ thống',
-   langNote:'Ngôn ngữ áp dụng cho thanh bên, cài đặt và tiêu đề chính; số liệu báo cáo vẫn hiển thị tiếng Việt.',
+   langNote:'Ngôn ngữ áp dụng cho toàn bộ giao diện, gồm báo cáo, bảng và biểu đồ.',
    owner:'Chủ sở hữu',editor:'Quyền chỉnh sửa',viewer:'Quyền xem',offline:'Bản offline · chưa đăng nhập',guest:'Khách',you:'Bạn',
    edit:'Sửa',save:'Lưu',cancel:'Huỷ',cName:'Họ tên',cRole:'Chức vụ',cUnit:'Đơn vị',cPhone:'Điện thoại',cEmail:'Email',cZalo:'Zalo',cNote:'Ghi chú',ctHint:'Thông tin hiện cho mọi người mở trang. Chỉ chủ trang chỉnh sửa được.'},
  en:{brandSub:'Technical reports',settings:'Settings',contact:'Contact',contactInfo:'Contact information',resetDefault:'Reset to default',done:'Done',dark:'Dark mode',light:'Light mode',collapse:'Collapse sidebar',expand:'Expand sidebar',
@@ -1575,7 +1576,7 @@ const I18N={
    r1:'Productivity & backlog',r2:'Backlog report',r3:'CSAT 2nd survey',r4:'7-day repeat analysis',r4b:'Repeat checklist',r4c:'Team operations',r5:'Hi FPT review',r5b:'Material stock owed',r6:'Staff list',gKpi:'KPI',gCtl:'Control',k1:'Load data',k2:'Overview',k3:'KPI report',k4:'Trends',k5:'Tickets to handle',k6:'Health',k7:'Sales & productivity',k8:'Rules & settings',k9:'Deep analysis',gTool:'Tools & support',x1:'FTC chatbot',x2:'Chang chatbot',x3:'Technical Docs',x3b:'Modem Docs',x3c:'Policy & Procedures',x4:'Support Contacts',x5:'Hanoi Region Directory',gAdm:'Admin',a1:'Admin',a2:'My requests',sBg:'Background',sBgNote:'Light theme only.',
    sLang:'Language',sTheme:'Theme',sAccent:'Accent colour',sFont:'Font',sSize:'Text size',sDens:'Table row height',sSb:'Sidebar',
    tLight:'Light',tDark:'Dark',tSys:'System',dC:'Compact',dM:'Normal',dL:'Roomy',sbFull:'Expanded',sbMini:'Collapsed',fSys:'System',
-   langNote:'Language applies to the sidebar, settings and main titles; report data stays in Vietnamese.',
+   langNote:'Language applies to the entire interface, including reports, tables and charts.',
    owner:'Owner',editor:'Can edit',viewer:'View only',offline:'Offline copy · not signed in',guest:'Guest',you:'You',
    edit:'Edit',save:'Save',cancel:'Cancel',cName:'Name',cRole:'Position',cUnit:'Unit',cPhone:'Phone',cEmail:'Email',cZalo:'Zalo',cNote:'Note',ctHint:'Shown to everyone who opens this page. Only the owner can edit it.'}};
 const PREF_DEF={lang:'vi',theme:'auto',accent:'#f26f21',font:'Be Vietnam Pro',zoom:1,dens:'m',sb:'full',bg:'',gt:'',hdr:''};
@@ -1690,7 +1691,7 @@ $('#setBtn').onclick=()=>{ renderSettings(); openModal('setModal'); };
 window.openHdrSet=()=>{ renderSettings(); openModal('setModal'); setTimeout(()=>{ const r=document.getElementById('hdrRow'); if(r){ r.scrollIntoView({block:'center',behavior:'smooth'}); r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); } },80); };{ const csv=document.getElementById('btnCsv'); if(csv && !document.getElementById('btnShot')){
   const b=el('button',{class:'btn',id:'btnShot',type:'button',title:'Chụp ảnh khung này và sao chép — chỉ cần Ctrl+V để dán'},'📷 Chụp ảnh'); csv.after(b);
   b.onclick=()=>{ const pan=document.getElementById('staffPanel'), box=document.getElementById('tbl').parentElement; if(!pan||typeof htmlToImage==='undefined'){ toast('Chưa sẵn sàng chụp ảnh',true); return; }
-    const old=[box.style.maxHeight,box.style.overflowY], lbl=b.textContent; b.disabled=true; b.textContent='Đang chụp…'; box.style.maxHeight='none'; box.style.overflowY='visible'; pan.classList.add('shooting'); try{ const _s=document.getElementById('shotStamp'); if(_s) _s.textContent='Cập nhật lúc '+new Date().toLocaleString('vi-VN')+' · Số liệu ngày '+dmy(R.repDate)+' · '+scopeLabel(); }catch(e){}
+    const old=[box.style.maxHeight,box.style.overflowY], lbl=b.textContent; b.disabled=true; b.textContent='Đang chụp…'; box.style.maxHeight='none'; box.style.overflowY='visible'; pan.classList.add('shooting'); try{ const _s=document.getElementById('shotStamp'); if(_s) _s.textContent='Cập nhật lúc '+new Date().toLocaleString(window.__EN?'en-US':'vi-VN')+' · Số liệu ngày '+dmy(R.repDate)+' · '+scopeLabel(); }catch(e){}
     let bg=getComputedStyle(pan).backgroundColor; if(!bg||/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) bg='#ffffff';
     const opts={pixelRatio:2,backgroundColor:bg,cacheBust:true,filter:n=>!(n&&n.nodeType===1&&(n.id==='btnShot'||n.id==='qf'||(n.closest&&n.closest('.panel-h')&&/^(BUTTON|SELECT|INPUT)$/.test(n.tagName))))};
     const shot=()=>htmlToImage.toBlob(pan,opts).catch(()=>htmlToImage.toBlob(pan,Object.assign({},opts,{skipFonts:true})));
@@ -2657,7 +2658,7 @@ function renderRoster(force){
     const sel=el('select'); sel.disabled=!CAN_WRITE; sel.append(el('option',{value:''},'— chưa gán —')); DRAFT.leaders.forEach(l=>sel.append(el('option',{value:l.code},l.ten+' ('+l.code+')'))); sel.value=s.leader||'';
     sel.onchange=()=>{ s.leader=sel.value; markDirty(); renderRoster(true); }; tr.append(el('td',null,sel));
     { const e=el('select',{style:'width:84px;min-width:84px'}); e.disabled=!CAN_WRITE; e.append(el('option',{value:''},'—')); const opts=['1','2','3','4','5']; const cv=String(s.level||''); if(cv&&!opts.includes(cv)) opts.push(cv); opts.forEach(o=>e.append(el('option',{value:o},o))); e.value=cv; e.onchange=()=>{ if(setLevel(s,e.value)){ markDirty(); renderRoster(true); } };
-      const td=el('td',null,e); if(s.levelAt) td.append(el('div',{class:'lvd',title:'Cập nhật '+new Date(s.levelAt).toLocaleString('vi-VN')+(s.levelBy?' bởi '+s.levelBy:'')},lvFmtDate(s.levelAt))); tr.append(td); }
+      const td=el('td',null,e); if(s.levelAt) td.append(el('div',{class:'lvd',title:'Cập nhật '+new Date(s.levelAt).toLocaleString(window.__EN?'en-US':'vi-VN')+(s.levelBy?' bởi '+s.levelBy:'')},lvFmtDate(s.levelAt))); tr.append(td); }
     { const ri=rankInfo(s,RM,SUM), td=el('td',{style:'text-align:center;white-space:nowrap'}); if(!ri) td.append(el('span',{class:'muted'},'—')); else { td.append(el('span',{class:'rkb '+(ri.rk==='O'||ri.rk==='S'?'ok':ri.rk==='L'?'bad':''),title:'Điểm sức khoẻ '+ri.sc.toFixed(1)+' · '+({O:'Xuất sắc',S:'Tốt',M:'Chuẩn',L:'Cần phát triển'})[ri.rk]},ri.rk)); if(ri.gap) td.append(el('span',{title:'Đủ điểm loại '+(ri.would||'S/O')+' nhưng bậc nghề chưa có hoặc < 3',style:'color:#d97706;font-weight:700;margin-left:4px;cursor:help'},'⚠')); } tr.append(td); }
     { const sl=el('select',{style:'width:112px;min-width:112px'}); sl.disabled=!CAN_WRITE; [['','Đang làm'],['probation','Thử việc'],['leave','Nghỉ dài hạn'],['quit','Nghỉ việc']].forEach(([v,l])=>sl.append(el('option',{value:v},l))); sl.value=s.status||''; sl.onchange=()=>{ s.status=sl.value; markDirty(); renderRoster(true); }; tr.append(el('td',null,sl)); }
     { const mkd=(k,tt)=>{ const e=el('input',{type:'date',value:s[k]||'',title:tt}); e.disabled=!CAN_WRITE; e.onchange=()=>{ s[k]=e.value; markDirty(); renderRoster(true); }; return e; };
@@ -3782,7 +3783,7 @@ applyPref(); initLogin(); initAccount(); route(); recompute();
  function render(){
   derive(); const T=$('#hnT'); if(!ROWS.length){T.innerHTML='';$('#hnHint').textContent='chưa nạp dữ liệu';$('#hnNote').textContent='Bấm "Nạp file danh sách (.xlsx)" và chọn file nhân sự xuất từ hệ thống. Dữ liệu tự lưu trên trình duyệt máy này; bấm "Lưu lên mạng" nếu muốn thiết bị khác cũng thấy.';return}
   const F=filtered(),V=F.slice(0,LIM);
-  $('#hnHint').textContent=F.length+'/'+ROWS.length+' nhân sự'+(AT?' · ngày nạp '+new Date(AT).toLocaleString('vi-VN'):'')+(NET&&NET===AT?' · đã lưu lên mạng':' · chưa lưu lên mạng');
+  $('#hnHint').textContent=F.length+'/'+ROWS.length+' nhân sự'+(AT?' · ngày nạp '+new Date(AT).toLocaleString(window.__EN?'en-US':'vi-VN'):'')+(NET&&NET===AT?' · đã lưu lên mạng':' · chưa lưu lên mạng');
   T.innerHTML='<thead><tr>'+COLS.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+V.map((r,i)=>'<tr>'+COLS.map(c=>{const k=c[0],v=r[k];
    if(k==='pw'){const id=r.ma+'|'+r.acc;return '<td><span class="pw" data-pw="'+esc(id)+'">'+(v?(SHOW.has(id)?esc(v):'••••••'):'')+'</span></td>'}
    if(k==='tt')return '<td class="'+(v&&v!=='Active'?'st-in':'')+'">'+esc(v)+'</td>';
@@ -4123,6 +4124,8 @@ function go(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
 <style id="qt-css">
+#qtGroup,#qtGroup #qtToggle,#qtBody,#qtBody .sbb{flex:none!important;flex-shrink:0!important;min-height:fit-content}
+#ntBtn,#mlBtn{flex:none!important;flex-shrink:0!important}
 #qtGroup{display:block;margin:6px 0;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:8px;background:color-mix(in srgb,var(--ink2,#fff) 5%,transparent);overflow:hidden}
 #qtGroup #qtToggle{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:11px 12px;border:0!important;border-radius:0!important;background:transparent!important;font-size:13.5px;font-weight:700;letter-spacing:0;text-align:left;cursor:pointer}
 #qtGroup #qtToggle:hover{background:color-mix(in srgb,var(--ink2,#fff) 8%,transparent)!important}
@@ -4188,5 +4191,810 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
+<script id="i18n-en">
+/* Full-UI English layer: phrase glossary + DOM translator. Add rows to G ("vi|en") to extend coverage. */
+(function(){
+var G=`
+ghi chú công việc & mẫu mail|work notes & mail templates
+ghi chú công việc|work notes
+công việc hàng ngày|daily tasks
+ca vụ ưu tiên|priority jobs
+lưu ý|notes
+ghi chú|notes
+nội dung|content
+mã hợp đồng|contract code
+người phụ trách|owner
+hợp đồng|contract
+khẩn|urgent
+thêm kỹ thuật viên|add technician
+thêm ktv vào đội|add tech to team
+thêm nhân sự|add staff
+thêm đội trưởng|add team lead
+thêm tài khoản|add account
+thêm mới|add new
+thêm|add
+kho mẫu mail|mail template library
+mẫu mail|mail templates
+mẫu mới|new template
+mẫu chưa đặt tên|untitled template
+lưu mẫu|save template
+tên mẫu|template name
+soạn email|compose email
+soạn mail tới|compose mail to
+soạn mail|compose mail
+chép tiêu đề|copy subject
+chép email|copy email
+sao chép email đang hiển thị|copy displayed emails
+sao chép gửi nhóm|copy to send to group
+sao chép toàn bộ (dán vào excel)|copy all (paste into Excel)
+sao chép nội dung|copy content
+sao chép (đang lọc)|copy (filtered)
+sao chép|copy
+đã sao chép|copied
+đã chép|copied
+chép|copy
+huỷ thay đổi|discard changes
+có thay đổi chưa lưu|unsaved changes
+lưu danh sách|save list
+lưu bộ lọc làm mặc định|save filter as default
+lưu trên máy này|save on this device
+lưu lên mạng (dùng chung)|save online (shared)
+lưu thẳng vào file này|save directly to this file
+lưu|save
+huỷ|cancel
+xong|done
+đóng|close
+xoá lọc|clear filter
+xóa bộ lọc|clear filters
+xoá file|delete file
+xóa file|delete file
+xoá|delete
+xóa|delete
+sửa|edit
+duyệt|approve
+từ chối|reject
+đã duyệt|approved
+chờ duyệt|pending
+cần duyệt|needs approval
+không cần duyệt|no approval needed
+tải lại|reload
+mở ở tab mới|open in new tab
+mở rộng thanh bên|expand sidebar
+thu gọn thanh bên|collapse sidebar
+mở rộng bảng|expand table
+thu gọn bảng|collapse table
+mở rộng|expand
+thu gọn|collapse
+gập|fold
+hiện lọc nhanh|show quick filter
+ẩn lọc nhanh|hide quick filter
+ẩn / hiện lọc nhanh|show / hide quick filter
+hiện lại tất cả|show all again
+hiện/ẩn|show/hide
+hiện|show
+ẩn|hide
+mở khóa|unlock
+khóa|lock
+khôi phục mặc định|reset to default
+khôi phục danh sách mặc định|restore default list
+khôi phục|restore
+cập nhật|updated
+tìm tên / mã nv / account / email / sđt…|Search name / staff ID / account / email / phone…
+tìm tên / tài khoản / block…|Search name / account / block…
+tìm tên / tài khoản…|Search name / account…
+tìm vấn đề, đội hoặc email|search topic, team or email
+tìm tên, chức danh, email, ipp…|Search name, title, email, IPP…
+tìm kiếm|search
+tìm|search
+tồn giờ|hourly backlog
+tác vụ hoàn tất (năng suất)|completed tasks (productivity)
+tác vụ hoàn tất|completed tasks
+lịch trực|duty roster
+đã lưu lên mạng|saved online
+đã lưu trên máy này|saved on this device
+đã lưu|saved
+đang lưu…|saving…
+chưa lưu lên mạng|not saved online
+chưa lưu|not saved
+kéo thả 1–3 file vào bất kỳ đâu trên trang — tự nhận diện|Drop 1–3 files anywhere on the page — auto-detected
+kéo thả file|drag & drop files
+kéo thả|drag & drop
+dữ liệu lần nạp cuối được lưu chung, mở ở máy khác vẫn thấy|The last upload is shared; it appears on other devices too
+dữ liệu mẫu|sample data
+dữ liệu đã nạp|loaded data
+dữ liệu|data
+số liệu|figures
+thả file excel vào đây|Drop Excel file here
+tự nhận diện|auto-detected
+chưa nạp dữ liệu|no data loaded
+chưa nạp file — bấm hoặc kéo thả vào trang|No file loaded — click or drop onto the page
+chưa có dữ liệu|no data yet
+không có dữ liệu|no data
+chưa có|none yet
+không có|none
+nạp dữ liệu .json|load .json data
+nạp lại file dữ liệu .json đã xuất|re-load an exported .json data file
+nạp file danh sách (.xlsx)|load list file (.xlsx)
+nạp file dữ liệu|load data file
+nạp dữ liệu|load data
+tải file mới|upload new file
+tải file dữ liệu .json để mang sang máy khác|download .json data file to move to another device
+chọn file excel|choose Excel file
+chọn file|choose file
+nạp|load
+báo cáo kỹ thuật|technical reports
+báo cáo năng suất & tồn triển khai bảo trì|productivity & backlog report — installation and maintenance
+báo cáo|report
+năng suất bình quân theo block|average productivity by block
+năng suất bình quân|average productivity
+năng suất theo nhân sự|productivity by staff
+năng suất nhân sự|staff productivity
+năng suất cao nhất|top productivity
+năng suất lao động bình quân|average labour productivity
+năng suất bq|avg. productivity
+năng suất & tồn|productivity & backlog
+năng suất|productivity
+tồn & năng suất theo đội trưởng|backlog & productivity by team lead
+bấm vào một dòng để lọc báo cáo theo đội|click a row to filter the report by team
+bấm vào dòng để xem chi tiết ca|click a row to see job details
+bấm để xem chi tiết ca hoàn tất|click to see completed job details
+bấm để xem chi tiết|click for details
+bấm để sắp xếp|click to sort
+bấm để lọc block này|click to filter this block
+bấm để sao chép|click to copy
+bấm để chọn file|click to choose a file
+bấm để nạp file|click to load a file
+bấm để mở|click to open
+bấm để gập|click to fold
+bấm để sửa ca trực|click to edit duty shift
+bấm lại để xoá|click again to delete
+bấm lại để xóa|click again to delete
+bấm|click
+ca hoàn tất trong ngày|jobs completed today
+ca hoàn tất theo giờ|completed jobs by hour
+ca hoàn tất lúc|jobs completed at
+ca hoàn tất|completed jobs
+ca ht / ktv đi ca|completed jobs / techs on shift
+ca ht|completed jobs
+ca tồn theo block|backlog jobs by block
+ca tồn trễ hẹn|overdue backlog jobs
+ca tồn|backlog jobs
+ca trễ hẹn|overdue jobs
+ca chưa phân công|unassigned jobs
+ca chưa có người nhận|jobs without an assignee
+ca đã có gợi ý|jobs with a suggestion
+ca cần phân bổ|jobs to allocate
+ca trực của|duty shift of
+ca trực|duty shift
+ca/ktv đi ca · mục tiêu|jobs/tech on shift · target
+ca/ktv đi ca|jobs/tech on shift
+ca/ktv/ngày|jobs/tech/day
+ca/giờ|jobs/hour
+ca vụ / người|jobs / person
+ca hẹn|appointment jobs
+ca không hẹn|no-appointment jobs
+ca nhánh 2 tổng đài|call-centre branch 2 jobs
+ca cắt chuyển di dời|disconnect/transfer/relocation jobs
+tổng ca cắt chuyển di dời|total disconnect/transfer/relocation jobs
+tổng ca nhánh 2 tổng đài|total call-centre branch 2 jobs
+tổng ca bảo trì|total maintenance jobs
+tổng ca triển khai|total deployment jobs
+tổng ca trễ hẹn|total overdue jobs
+tổng ca hẹn|total appointment jobs
+tổng ca không hẹn|total no-appointment jobs
+tổng ngày công|total workdays
+tổng quan|overview
+tổng|total
+đổi ca trực|change duty shift
+đổi ca|change shift
+đi ca nhưng chưa hoàn tất ca nào|on shift but no job completed yet
+đi ca hôm nay|on shift today
+đi ca|on shift
+ca|jobs
+trong ca đang tồn|of backlog jobs
+trong ngày|today
+trễ hẹn – ưu tiên|overdue – priority
+trễ hẹn · chưa phân công · nghỉ còn tồn|overdue · unassigned · absent with backlog
+trễ hẹn|overdue
+quá hạn|past due
+quá tải|overloaded
+đạt mục tiêu|target met
+dưới mục tiêu|below target
+% mục tiêu|% of target
+so với mục tiêu|vs target
+mục tiêu ca hoàn tất / ktv / ngày|target completed jobs / tech / day
+mục tiêu & cấu hình|targets & settings
+mục tiêu ca/ktv, ngưỡng đạt, ngưỡng kém, ngưỡng cảnh báo|Jobs/tech target, pass threshold, poor threshold, alert threshold
+mục tiêu và ngưỡng áp dụng cho toàn bộ báo cáo, bảng và cảnh báo|Targets and thresholds apply to all reports, tables and alerts
+mục tiêu|target
+ngưỡng cảnh báo|alert threshold
+ngưỡng kém|poor threshold
+ngưỡng đạt|pass threshold
+ngưỡng “kém” (% mục tiêu)|"Poor" threshold (% of target)
+ngưỡng “đạt” (% mục tiêu)|"Pass" threshold (% of target)
+cảnh báo khi dưới (% mục tiêu)|Alert when below (% of target)
+cảnh báo (cần xử lý, dưới mục tiêu, cao nhất)|Alerts (needs action, below target, highest)
+cảnh báo|alert
+tgxl trung vị|median handling time
+tgxl = thời gian từ tạo phiếu đến hoàn tất (trung vị)|TGXL = time from ticket creation to completion (median)
+vạch đỏ = mục tiêu|red line = target
+số đỏ = ca trễ hẹn|red number = overdue jobs
+tiến độ trong ngày|progress during the day
+toàn đơn vị · lưu trên trình duyệt này|whole unit · stored in this browser
+lịch sử các lần nạp|upload history
+lịch sử nạp dữ liệu|data upload history
+lịch sử thay đổi nhân sự|staff change history
+chưa có lần nạp file nào trên trình duyệt này|No file uploaded in this browser yet
+phân việc gợi ý xử lý tồn|suggested backlog assignment
+phân việc xử lý tồn|backlog assignment
+chia ca chưa phân công, ca của ktv nghỉ và phần tồn vượt ngưỡng cho ktv đang đi ca|splits unassigned jobs, jobs of absent techs and over-threshold backlog among techs on shift
+chia bớt ktv quá tải|offload overloaded techs
+chỗ trống còn lại|remaining capacity
+cho giao khác block (cùng đội)|allow other block (same team)
+tồn tối đa / ktv|max backlog / tech
+tồn đã phân công|assigned backlog
+tồn → sau giao|backlog → after assignment
+tồn cao|high backlog
+tồn tổng|total backlog
+tồn nợ vật tư|material stock owed
+tồn tkbt|install/maint. backlog
+tồn tk|deploy backlog
+tồn bt|maint. backlog
+tồn tối đa|max backlog
+tồn|backlog
+còn tồn|still in backlog
+còn|remaining
+ns tổng|total prod.
+ns tk|deploy prod.
+ns bt|maint. prod.
+nsl đ|labour prod.
+nslđ|labour prod.
+chưa phân công|unassigned
+chưa pc|unassigned
+chưa gán đội trưởng|no team lead assigned
+chưa gán đội|no team assigned
+ktv chưa gán đội|techs without a team
+ktv nhận thêm việc|techs taking extra jobs
+ktv đi ca đạt ≥|techs on shift reaching ≥
+ktv đi ca chưa có ca ht|techs on shift with no completed jobs
+ktv đi ca|techs on shift
+tất cả ktv đi ca đã đạt mục tiêu|All techs on shift have reached the target
+ktv|techs
+nghỉ nhưng còn|absent but still has
+nghỉ còn tồn|absent with backlog
+nghỉ dài hạn|long-term leave
+nghỉ việc|resigned
+chỉ nghỉ việc|resigned only
+nghỉ|absent
+đội trưởng đổi ca phải được chủ sở hữu duyệt|Team-lead shift changes need owner approval
+đội trưởng kỹ thuật|technical team lead
+đội phụ trách (đội trưởng)|team in charge (team lead)
+quyền của đội trưởng|team lead permissions
+tất cả đội|all teams
+danh sách đội|team list
+điều hành đội|team operations
+đội trưởng|team lead
+đội|team
+nhân sự toàn vùng hà nội|Hanoi region staff
+nhân sự|staff
+nhân viên|employee
+danh sách nhân sự|staff list
+chi tiết danh sách nhân sự|staff list details
+chi tiết nhân sự hà nội|Hanoi staff details
+chi tiết nhân sự toàn vùng hà nội|Hanoi region staff details
+chi tiết|details
+xem chi tiết|view details
+bậc nghề|skill level
+chưa có bậc nghề|no skill level
+chưa có bậc|no level
+bậc|level
+xét nâng bậc|promotion review
+ngày xét nâng bậc|promotion review date
+ngày vào làm|start date
+ngày tạo phiếu|ticket created date
+ngày hoàn tất phiếu|ticket completed date
+ngày nạp|upload date
+ngày số liệu|data date
+phiếu ht mới nhất|latest closed ticket
+phiếu cần xử lý|tickets to handle
+phiếu|ticket
+vào làm|joined
+thử việc|probation
+loại hđlđ|contract type
+tất cả loại hđlđ|all contract types
+tình trạng tk|account status
+tất cả block|all blocks
+lọc block|filter block
+lọc ca trực|filter duty shift
+lọc nhanh theo đội|quick filter by team
+lọc nhanh|quick filter
+lọc danh sách này|filter this list
+lọc theo đội trưởng|filter by team lead
+lọc nhật ký theo người, hành động, nội dung…|Filter log by person, action, content…
+mọi trạng thái|all statuses
+mọi tình trạng|all conditions
+tất cả đối tác|all partners
+tất cả|all
+loại / tác vụ|type / task
+loại|type
+trạng thái|status
+thời gian|time
+thời điểm|time
+người dùng & vai trò|users & roles
+người dùng|users
+người gửi|sender
+người sửa|edited by
+người tạo|created by
+người xem|viewer
+người|people
+vai trò|role
+quyền xem|view-only
+quyền chỉnh sửa|can edit
+quyền chủ sở hữu đang bật — xem mục quản trị ở menu trái|Owner rights are on — see the Admin section in the left menu
+quyền:|Role:
+quyền|permissions
+chủ sở hữu|owner
+sửa danh sách nhân sự, đội trưởng, nhập hàng loạt, khôi phục danh sách mặc định|Edit the staff list and team leads, bulk import, restore the default list
+sửa danh sách ktv, đội trưởng, block, ca|Edit the tech list, team leads, blocks, shifts
+xoá file dữ liệu đã nạp (tồn giờ, hoàn tất, lịch trực)|Delete loaded data files (hourly backlog, completed, duty roster)
+xuất / nạp file dữ liệu .json|Export / import .json data file
+sửa thông tin liên hệ|Edit contact details
+thông tin liên hệ|contact information
+thông tin đầu mối hỗ trợ|support contact details
+liên hệ|contact
+quản trị|admin
+quản lý người dùng và vai trò|Manage users and roles
+quản lý nguồn dữ liệu gốc|Manage source data
+quản lý danh mục tổ chức|Manage organisation catalogue
+phê duyệt thay đổi quan trọng|Approve important changes
+phê duyệt|approval
+đề xuất của tôi|my requests
+đề xuất thêm ktv vào đội|Suggest adding tech to team
+gửi đề xuất|send request
+đã gửi đề xuất|request sent
+đã từ chối|rejected
+chưa có đề xuất nào|No requests yet
+tải index.html kèm phân quyền|download index.html with permissions
+xuất dữ liệu toàn hệ thống|export all system data
+xuất excel toàn hệ thống|export all system data to Excel
+xuất excel (đang lọc)|export Excel (filtered)
+xuất excel|export Excel
+xuất csv|export CSV
+xuất dữ liệu|export data
+xuất báo cáo (csv) của đội mình|Export my team's report (CSV)
+xuất & quyền|export & permissions
+xuất|export
+nhật ký|log
+xem nhật ký hệ thống|view system log
+sao lưu & khôi phục|backup & restore
+sao lưu lần cuối|last backup
+chưa sao lưu lần nào|never backed up
+tạo bản sao lưu ngay|create backup now
+tạo bản sao lưu thủ công|create manual backup
+khôi phục bản sao lưu|restore backup
+chưa có bản sao lưu|no backups yet
+tự động trước khi khôi phục|automatic before restore
+tự động trước khi nạp .json|automatic before .json load
+tự động trước khi tải lên|automatic before upload
+tự động trước khi xóa|automatic before delete
+tài khoản|account
+mật khẩu|password
+quên mật khẩu?|Forgot password?
+đăng nhập với google|sign in with Google
+đăng nhập|sign in
+đăng xuất|sign out
+đang đăng nhập…|signing in…
+nhập mã pin 6 số của|enter 6-digit PIN of
+nhập mã pin|enter PIN
+mã pin 6 số|6-digit PIN
+mã pin|PIN code
+tạo mã pin|create PIN
+quên pin|forgot PIN
+lưu pin và vào|save PIN and enter
+hiện pin|show PIN
+ẩn pin|hide PIN
+sai email hoặc mật khẩu|Wrong email or password
+khoá trang — bấm để nhập pin mở lại|Lock page — click to re-enter PIN
+đang xác thực tài khoản…|Verifying account…
+đang mở báo cáo…|Opening report…
+đang chụp…|Capturing…
+📷 chụp ảnh|📷 Screenshot
+đã chụp ảnh — bấm ctrl+v để dán|Screenshot taken — press Ctrl+V to paste
+chụp ảnh khung này và sao chép — chỉ cần ctrl+v để dán|Screenshot this frame and copy — just press Ctrl+V to paste
+cuộn lên đầu trang|Scroll to top
+cuộn xuống cuối trang|Scroll to bottom
+kéo góc dưới bên phải để đổi kích thước|Drag the bottom-right corner to resize
+kéo để đổi độ rộng cột · bấm đúp để trả về mặc định|Drag to resize column · double-click to reset
+↺ kích thước mặc định|↺ Default size
+cài đặt|settings
+ngôn ngữ|language
+giao diện game: bấm để đổi (tắt)|Game theme: click to change (off)
+giao diện game|game theme
+giao diện sáng|light mode
+giao diện tối|dark mode
+giao diện|theme
+màu nhấn|accent colour
+màu nền dải tiêu đề phía trên mỗi mục|Header strip colour above each section
+nền dải tiêu đề|header strip background
+đổi nền dải tiêu đề|change header strip background
+màu thanh menu bên trái|left menu bar colour
+màu nền|background colour
+màu tự chọn|custom colour
+chọn màu khác|choose another colour
+màu đơn|solid colour
+chuyển màu|gradient
+hoặc bấm ô cầu vồng để chọn màu bất kỳ|or tap the rainbow swatch to pick any colour
+chỉ áp dụng ở giao diện sáng|Light theme only
+tự động theo giờ|automatic by time of day
+(tối 18h–6h)|(18:00–06:00)
+theo ngày/đêm|day/night
+theo máy|system
+phông chữ|font
+cỡ chữ|text size
+độ cao dòng bảng|table row height
+thanh bên|sidebar
+hệ thống|system
+mặc định (xanh than)|default (navy)
+mặc định|default
+tiếng việt|Vietnamese
+về ứng dụng|about
+phiên bản|version
+tiện ích|utilities
+công cụ & hỗ trợ|tools & support
+chatbot hỗ trợ|support chatbot
+tài liệu kỹ thuật|technical docs
+tài liệu modem|modem docs
+kho thủ tục, chính sách|policy & procedure library
+thủ tục, chính sách|policies & procedures
+đầu mối, phòng ban kv hà nội|Hanoi region contacts & departments
+phòng ban kv hà nội|Hanoi region departments
+đầu mối hỗ trợ|support contacts
+đầu mối|contact
+cẩm nang kỹ thuật|technical handbook
+hướng dẫn chi tiết|detailed guide
+ban giám đốc khu vực hà nội|Hanoi Regional Board of Directors
+ban gđ kv|Regional Board
+lãnh đạo|leadership
+trung tâm|center
+chi nhánh|branch
+đơn vị|unit
+toàn đơn vị|whole unit
+bán hàng & nslđ|sales & labour productivity
+sức khoẻ|health
+điểm sức khoẻ|health score
+xếp loại sk|health grade
+xếp loại sức khoẻ theo bậc nghề đã nhập|Health grade by entered skill level
+xếp loại|grade
+xu hướng|trends
+kiểm soát|control
+quy tắc & cấu hình|rules & settings
+phân tích sâu|deep analysis
+nhóm kpi|KPI group
+nhóm kiểm soát|control group
+các báo cáo|reports
+báo cáo kpi|KPI report
+nhóm|group
+ngày|date
+thứ hai|Monday
+thứ ba|Tuesday
+thứ tư|Wednesday
+thứ năm|Thursday
+thứ sáu|Friday
+thứ bảy|Saturday
+chủ nhật|Sunday
+hôm nay|today
+tháng|month
+từ|from
+và|and
+hoặc|or
+bởi|by
+lỗi|error
+không lưu được|could not save
+không tải được|could not load
+không đọc được|could not read
+thành công|success
+mô tả số liệu sai (ktv/hợp đồng/ngày, giá trị đúng)|Describe the wrong figure (tech/contract/date, correct value)
+yêu cầu chỉnh sửa số liệu sai|Request to correct wrong figures
+xin mở quyền xem dữ liệu|Request data viewing access
+xin quyền xem|request view access
+mở quyền xem dữ liệu|grant data viewing access
+tên|name
+họ tên|full name
+mã nv|staff ID
+mã nhân viên|staff ID
+mã|code
+chức vụ|position
+vị trí phụ trách|area in charge
+vị trí|position
+số điện thoại|phone number
+điện thoại|phone
+số ktv|tech count
+đánh giá|rating
+dịch vụ khách hàng|customer service
+hành chính, nhân sự, kế toán|Administration, HR, accounting
+kỹ thuật, hạ tầng|Engineering, infrastructure
+triển khai + bảo trì|deployment + maintenance
+triển khai|deployment
+bảo trì|maintenance
+tất cả ca trực|all duty shifts
+tồn vật tư|material stock
+bạc hà|mint
+cam nhạt|light orange
+cam đất|terracotta
+chuyển màu tím|switch to purple
+chuyển màu xanh ngọc|switch to teal
+chuyển màu xanh fpt|switch to FPT blue
+chuyển màu cam fpt|switch to FPT orange
+chuyển màu đêm|switch to night
+chuyển màu đỏ|switch to red
+hồng nhạt|light pink
+xanh dương|blue
+xanh ngọc|teal
+xanh nhạt|light blue
+xanh rêu|moss green
+xanh than|navy
+tím than|navy purple
+đen than|charcoal
+xám than|slate
+đỏ đô|burgundy
+đen|black
+trắng|white
+xám|grey
+nâu|brown
+chuẩn|standard
+rất tốt|very good
+xuất sắc|excellent
+tốt|good
+đạt|pass
+chưa đạt|not met
+cần phát triển|needs development
+rất thấp|very low
+nhiều → ít|high → low
+ít → nhiều|low → high
+cao → thấp|high → low
+thấp → cao|low → high
+thấp|low
+chỉ số theo dõi|tracked metrics
+khối báo cáo hiển thị (cho mọi người dùng)|Report blocks shown (for all users)
+bật/tắt các khối báo cáo, biểu đồ hiển thị|Turn displayed report blocks and charts on/off
+hiện/ẩn mục trên thanh bên|Show/hide items in the sidebar
+cấu hình báo cáo|report settings
+biểu đồ ca hoàn tất theo giờ|Chart: completed jobs by hour
+biểu đồ ca tồn theo block|Chart: backlog jobs by block
+biểu đồ năng suất theo block|Chart: productivity by block
+ai nạp/sửa/xóa dữ liệu, đổi quyền, lúc nào|Who loaded/edited/deleted data or changed permissions, and when
+duyệt đổi ca, thêm ktv, điều chỉnh số liệu, mở quyền xem|Approve shift changes, tech additions, data corrections and view-access requests
+cấp/thu hồi quyền theo đội|Grant/revoke access by team
+tải lên, thay thế, xóa file excel và file .json|Upload, replace and delete Excel and .json files
+xuất excel toàn bộ; đội trưởng chỉ xuất đội mình|Export all to Excel; team leads export only their own team
+xuất bảng đang hiển thị ra csv|Export the displayed table to CSV
+chức năng này chỉ dành cho chủ sở hữu|This function is for the owner only
+chức năng|function
+trang quản trị chỉ dành cho chủ sở hữu|The admin page is for the owner only
+trang này dành cho đội trưởng và ktv|This page is for team leads and techs
+chưa được cấp quyền dùng trang này|has not been granted access to this page
+bạn không có quyền lưu dữ liệu chung|You do not have permission to save shared data
+bạn không có quyền sửa danh sách này|You do not have permission to edit this list
+bạn không có quyền xuất dữ liệu|You do not have permission to export data
+bạn không có quyền đổi ca|You do not have permission to change shifts
+chỉ chủ sở hữu mới được tải lên / thay thế dữ liệu gốc|Only the owner can upload / replace source data
+chỉ chủ sở hữu mới được xoá file dữ liệu đã nạp|Only the owner can delete loaded data files
+chỉ chủ sở hữu mới đổi được mục tiêu|Only the owner can change targets
+chỉ đổi được ca của ktv trong đội|You can only change shifts of techs in your team
+bản offline · chưa đăng nhập|Offline copy · not signed in
+chưa đăng nhập nên chưa khoá được trang|Not signed in, so the page cannot be locked
+chưa đăng nhập|not signed in
+chưa lưu được|could not save
+không lưu được pin trên trình duyệt này|Could not save PIN in this browser
+không lưu được ghi chú trên trình duyệt này|Could not save notes in this browser
+không lưu được mẫu mail trên trình duyệt này|Could not save mail template in this browser
+không lưu được trên máy này|Could not save on this device
+không kết nối được máy chủ đăng nhập, kiểm tra mạng|Cannot reach the sign-in server — check your network
+không tải được thư viện đăng nhập — cần có mạng để mở trang|Could not load the sign-in library — an internet connection is required
+không có tài khoản với email này|No account with this email
+nhập email trước, rồi bấm “quên mật khẩu?”|Enter your email first, then click "Forgot password?"
+đã gửi thư đặt lại mật khẩu tới|Password reset email sent to
+pin gồm đúng 6 chữ số|PIN must be exactly 6 digits
+pin không đúng. còn|Wrong PIN.
+pin quá dễ đoán, chọn số khác|PIN is too easy to guess — pick another
+sai pin quá 5 lần, đang đăng xuất…|Too many wrong PINs, signing out…
+phiên 1 giờ đã hết. nhập lại mật khẩu để dùng tiếp|1-hour session expired. Re-enter your password to continue
+đăng nhập sai quá nhiều lần, thử lại sau ít phút|Too many failed sign-ins — try again in a few minutes
+đã đóng cửa sổ đăng nhập google|Google sign-in window closed
+đặt mã pin 6 số để bảo vệ tài khoản|Set a 6-digit PIN to protect your account
+đặt mục tiêu và ngưỡng cảnh báo|Set targets and alert thresholds
+trình duyệt chặn sao chép|The browser blocked copying
+không chép được|Could not copy
+không sao chép được|Could not copy
+không chụp được ảnh|Could not capture image
+chưa sẵn sàng chụp ảnh|Not ready to capture
+đã tải ảnh png về máy|PNG image downloaded
+đã chụp ảnh|screenshot taken
+đã sao chép nội dung phân việc — dán vào nhóm zalo|Assignment copied — paste into the Zalo group
+chưa có dữ liệu hoàn tất|No completed data yet
+chưa có dữ liệu để lưu|No data to save
+chưa có dữ liệu — kéo thả file excel vào đây|No data — drop an Excel file here
+chưa có tài khoản nào — thêm bên dưới|No accounts yet — add below
+chưa lưu được file|Could not save file
+chưa lưu được lên bản online|Could not save to the online copy
+chưa lưu được thông tin liên hệ lên bản chung|Could not save contact details to the shared copy
+chưa lưu được ca trực lên bản chung|Could not save duty roster to the shared copy
+chưa lưu được dữ liệu kpi lên bản chung|Could not save KPI data to the shared copy
+cho phép lưu đè|Allow overwrite
+chọn file để lưu đè|Choose file to overwrite
+không tìm thấy bản sao lưu|Backup not found
+file sao lưu không hợp lệ|Invalid backup file
+email không hợp lệ|Invalid email
+điền đủ thông tin|Please fill in all fields
+đã khôi phục dữ liệu, đang tải lại trang…|Data restored, reloading page…
+đã khôi phục|restored
+đã tạo bản sao lưu|Backup created
+đã xoá lọc nhanh — hiển thị toàn đơn vị|Quick filter cleared — showing whole unit
+đã xoá file|file deleted
+đã xoá|deleted
+đã xong|done
+đã giao cho|assigned to
+đã giao|assigned
+đã phân công|assigned
+đã nạp danh sách mặc định|Default list loaded
+đã nạp|loaded
+đã sửa tay|manually edited
+đã xác thực|verified
+đã xử lý gần đây|recently handled
+đã đổi ca|shift changed
+đã gửi đề xuất đổi ca — chờ chủ sở hữu duyệt|Shift-change request sent — awaiting owner approval
+đã tự động lưu dữ liệu|Data auto-saved
+đang hiển thị|showing
+đang hiện|showing
+đang làm|in progress
+đang lưu|saving
+đang tính (ẩn nghỉ việc)|Calculating (hiding resigned)
+khôi phục từ file|restore from file
+nhập danh sách đã dán|import pasted list
+nhập nhanh / sao lưu|quick import / backup
+nhập bậc nghề từ excel|import skill levels from Excel
+dán từ excel, mỗi dòng|Paste from Excel, one per line
+không có dòng nào|no rows
+không có gì để phân việc|Nothing to assign
+không có mẫu phù hợp|No matching template
+không có nhân sự khớp bộ lọc|No staff match the filter
+không có nhân sự nào khớp bộ lọc hiện tại|No staff match the current filter
+không có đầu mối nào khớp bộ lọc|No contacts match the filter
+không có đề xuất nào đang chờ|No pending requests
+không có trong lịch trực|not in duty roster
+không có trong lịch|not in roster
+ngoài lịch|off roster
+nguồn ca|shift source
+chưa ghép được|could not match
+ghép tài khoản ↔ lịch trực|Matching accounts ↔ duty roster
+trùng tài khoản|duplicate account
+trùng họ tên|duplicate name
+xoá khỏi danh sách|remove from list
+xoá dữ liệu trên máy|delete data on this device
+chuyển hết ktv sang đội khác trước khi xoá|Move all techs to another team before deleting
+đội trưởng mới|new team lead
+bảo mật|security
+hành động|action
+thao tác|action
+thay đổi|changes
+lý do|reason
+kết quả|result
+quyết định|decision
+tiêu đề|subject
+tác vụ|task
+tạo phiếu|create ticket
+mở cửa sổ rời|open in pop-out window
+mở tab mới|open new tab
+mở thư mục đầy đủ trên google drive|Open full folder on Google Drive
+mở tài liệu hướng dẫn|Open guide
+mở|open
+cần xử lý ngay|needs immediate action
+cần chia|to allocate
+báo đã xử lý xong|Mark as handled
+xin bổ sung thông tin|Request more information
+xin lỗi vì chậm trễ|Apologies for the delay
+xác nhận đã nhận mail|Confirm mail received
+phản hồi đang xử lý|Reply: in progress
+chào anh/chị [tên]|Hello [Name]
+trân trọng|Best regards
+tên của bạn|Your name
+hoàn tất|completed
+cuối|last
+đã bị khoá|has been locked
+đã bị khóa — liên hệ chủ sở hữu|has been locked — contact the owner
+số liệu kpi / sức khoẻ chỉ đến ngày|KPI / health figures only up to
+xem báo cáo của đội này|View this team's report
+xem báo cáo của|view report of
+vấn đề|issue
+loại vấn đề — bấm để xem|issue types — click to view
+máy tính|computer
+khách|guest
+bạn|you
+còn tồn|remaining backlog
+so với lần nạp trước|vs previous upload
+so với|vs
+trong phạm vi đang xem|within the current view
+dòng đầu — thu hẹp bằng ô tìm kiếm hoặc bộ lọc để xem thêm|first rows — narrow with search or filters to see more
+dòng|rows
+mục|items
+lưu chung trên trang (mở ở máy nào cũng thấy)|Shared on the page (visible on any device)
+lưu thẳng|save directly
+trống|empty
+trễ|late
+làm mặc định|set as default
+đã lưu bộ lọc|Filter saved
+`;
+var map=Object.create(null),rules=[];
+G.split('\n').forEach(function(l){var i=l.indexOf('|');if(i>0){var k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();if(k)map[k]=v;}});
+var keys=Object.keys(map).sort(function(a,b){return b.length-a.length;});
+var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');};
+var RX=new RegExp('(?<![\\p{L}\\p{N}])(?:'+keys.map(esc).join('|')+')(?![\\p{L}\\p{N}])','giu');
+var PL={'team lead':'team leads','tech':'techs','job':'jobs','person':'people'},SG={'team leads':'team lead','techs':'tech','jobs':'job','people':'person'};
+var ACR=/^[^a-zà-ỹ]+$/; // acronym-like (no lowercase) keys
+function tr(s){
+  if(!/[^\x00-\x7f]|\b(KTV|HT|TK|BT|NS|ca)\b/i.test(s)) return s;
+  s=s.replace(/(\d+)\s+ngày(?![\p{L}\p{N}])/gu,'$1 days');
+  var out=s.replace(RX,function(m,off,str){
+    var e=map[m.toLowerCase()]; if(e==null) return m;
+    if(ACR.test(m.split(/\s+/)[0])){ var b=str.slice(0,off); return (off===0||/[.:·—\-(]\s*$/.test(b))?e.charAt(0).toUpperCase()+e.slice(1):e; }
+    var L=m.replace(/[^\p{L}]/gu,'');
+    if(L.length>1&&L===L.toUpperCase()&&L!==L.toLowerCase()) return e.toUpperCase();
+    return /^\p{Lu}/u.test(m)?e.charAt(0).toUpperCase()+e.slice(1):e;
+  });
+  out=out.replace(/(\d+)\s+(team leads?|techs?|jobs?|people|person)(?![\p{L}\p{N}])/gu,function(x,n,w){var b=SG[w]||w;return n+' '+(+n===1?b:(PL[b]||b));});
+  return out;
+}
+var T=new WeakMap(),A=new WeakMap(),ATTR=['placeholder','title','aria-label','data-tip','alt'];
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,IFRAME:1,CODE:0};
+function skip(n){for(var p=n.parentNode;p&&p.nodeType===1;p=p.parentNode){if(SKIP[p.tagName]||p.hasAttribute('data-notr')||p.isContentEditable)return true;}return false;}
+function txt(n,en){
+  var v=n.nodeValue,r=T.get(n);
+  if(en){
+    if(r&&r.t===v) return;
+    if(!/\S/.test(v)||skip(n)) return;
+    var o=tr(v); if(o!==v){T.set(n,{o:v,t:o});n.nodeValue=o;} else if(r) T.delete(n);
+  }else if(r){ if(r.t===v) n.nodeValue=r.o; T.delete(n); }
+}
+function att(e,en){
+  if(e.nodeType!==1||SKIP[e.tagName]) return;
+  ATTR.forEach(function(a){
+    if(!e.hasAttribute(a)) return;
+    var v=e.getAttribute(a),m=A.get(e)||{},r=m[a];
+    if(en){ if(r&&r.t===v) return; var o=tr(v); if(o!==v){m[a]={o:v,t:o};A.set(e,m);e.setAttribute(a,o);} else if(r){delete m[a];} }
+    else if(r){ if(r.t===v) e.setAttribute(a,r.o); delete m[a]; }
+  });
+}
+function walk(root,en){
+  if(!root) return;
+  if(root.nodeType===3){txt(root,en);return;}
+  if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11) return;
+  if(root.nodeType===1){ if(SKIP[root.tagName]) return; att(root,en); }
+  var w=document.createTreeWalker(root,5,{acceptNode:function(n){return n.nodeType===1&&SKIP[n.tagName]?2:1;}}),n;
+  while((n=w.nextNode())){ n.nodeType===3?txt(n,en):att(n,en); }
+}
+var de=document.documentElement,isEN=function(){return de.lang==='en';},busy=false,T0=document.title;
+function pass(){
+  var en=isEN();
+  if(en){var t=tr(T0);if(t!==document.title)document.title=t;}else if(document.title!==T0&&tr(T0)===document.title)document.title=T0;
+  walk(document.body,en);
+}
+var mo=new MutationObserver(function(ms){
+  if(!isEN()||busy) return; busy=true;
+  try{ ms.forEach(function(m){
+    if(m.type==='characterData') txt(m.target,true);
+    else if(m.type==='attributes') att(m.target,true);
+    else m.addedNodes.forEach(function(n){walk(n,true);});
+  }); }finally{ busy=false; }
+});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+/* the app sets <html lang> inside applyPref() on every language change -> use it as the single source of truth */
+new MutationObserver(function(){ pass(); }).observe(de,{attributes:true,attributeFilter:['lang']});
+function boot(){ pass(); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+window.addEventListener('load',function(){ setTimeout(pass,400); setTimeout(pass,1500); });
+window.__trEN=tr;
+})();
+</script>
+
 </body>
 </html>
